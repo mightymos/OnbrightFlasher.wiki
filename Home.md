@@ -1,6 +1,6 @@
 Welcome to the OnbrightFlasher wiki!
 
-### ICP Handshake sequence
+### In circuit programmer handshake sequence
 Following sequence is sent to the device immediately after power on to activate ICP mode
 | i2c address | mode | ACK/NACK description |
 | ------------- | ------------- | ------------- |
@@ -17,7 +17,7 @@ Following sequence is sent to the device immediately after power on to activate 
 | 0x7e  | w | command register |
 | 0x7f  | r/w | data register |
 
-
+### Configuration/fuse bytes
 | commands  | parameter(s) | description  |
 | --------- | --------- | ---------  |
 | 0x02 |  | ?? Read back 0xfc ?? repeated 2 times, see blankcheck_08-20-2023, mcureset_08-20-2023, erasecode_08-20-2023; On my still locked flash it reads back 0xdc,; read_config_while_protected_fails_08-26-2023 returns 0xCC |
@@ -38,7 +38,8 @@ Following sequence is sent to the device immediately after power on to activate 
 | --------- | --------- | ---------  |
 | address | data |  |
 | 0x00  |  0x0a | read chip type OB38S003 = 0x0a|
-| 0x10 | 0x00 | chip protect |
+| 0x10 | 0x00 | chip protected |
+|  | 0x55 |  chip unprotected  |
 | 0x11  |  0xff | system clock  |
 |  | 0xf4 |  external crystal (xtal)  |
 |  | 0xf5 | ext xtal / 2  |
