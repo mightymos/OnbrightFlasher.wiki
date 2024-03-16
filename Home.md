@@ -114,20 +114,18 @@ Following sequence is sent to the device immediately after power on to activate 
 |  | xxxx 1010 | Type 1: Comparator Input 1: Ext pin  |
 |  | xxxx 1001 | Type 1: Comparator Input 0: Int VBG |
 
+| unknown | unknown | unknown  |
 | --------- | --------- | ---------  |
 | 0x28 | 0xff | ?  |
 | 0x29 | 0xff | ?  |
 | 0x2a | 0xff | ?  |
 | 0x2b | 0xff | ?  |
 
-| --------- | --------- | --------- |
-| 0x2c | 00x0 | Flash Checksum 3  |
-| 0x2d | 0x1f | Flash Checksum 2  |
+| address | example value | field  |
+| --------- | --------- | ---------  |
+| 0x2c | 00x0 | unknown  |
+| 0x2d | 0x1f | Flash Checksum 2 (MSB)  |
 | 0x2e | 0x85 | Flash Checksum 1  |
-| 0x2f | 0xdb | Flash Checksum 0  |
-Checksum is calculated as a SUM of all FLASH bytes. Same is for EEPROM.
+| 0x2f | 0xdb | Flash Checksum 0 (LSB)  |
 
-| --------- | --------- |
-| 0x30 | 0xff | ?  |
-| ... | 0xff | ?  |
-| 0x3f | 0xff | ?  |
+Checksum is calculated as a SUM of all FLASH bytes. Same is for EEPROM.
