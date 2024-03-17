@@ -37,7 +37,7 @@ Following sequence is sent to the device immediately after power on to activate 
 | config byte(s) | parameter(s) | description  |
 | --------- | --------- | ---------  |
 | address | data |  |
-| 0x00  |  0x0A | unknown  |
+| 0x00  |  0x0A | chip type  |
 | 0x01  |  0x0B | unknown  |
 | 0x02  |  0x19 | unknown  |
 | 0x03  |  0xFF | unknown  |
@@ -45,7 +45,7 @@ Following sequence is sent to the device immediately after power on to activate 
 | 0x05  |  0x1C | unknown  |
 | 0x10 | 0x00 | chip protected |
 |  | 0x55 |  chip unprotected  |
-| 0x11  |  0xff | system clock  |
+| 0x11  |  0xff | system clock (default)  |
 |  | 0xf4 |  external crystal (xtal)  |
 |  | 0xf5 | ext xtal / 2  |
 |  | 0xf6 | ext xtal / 4  |
@@ -56,7 +56,7 @@ Following sequence is sent to the device immediately after power on to activate 
 | | 0xfb | 2 MHz  |
 | | 0xfc | 1 MHz  |
                 
-| 0x12 | 0xf9 | pin func RESET  |
+| 0x12 | 0xf9 | pin func RESET + i/o (default)  |
 | --------- | --------- | ---------  |
 |  | 1111 1xxx | RESET  |
 |  | 0000 0xxx | bi-direction IO  |
@@ -71,7 +71,7 @@ Following sequence is sent to the device immediately after power on to activate 
 
 | config byte(s) | parameter(s) | description  |
 | --------- | --------- | ---------  |
-| 0x13 | 0xff | reset time  |
+| 0x13 | 0xff | reset time (default)  |
 |  | 0x06 | 200 ms  |
 |  | 0x05 | 100 ms  |
 |  | 0x04 | 50 ms  |
@@ -80,7 +80,7 @@ Following sequence is sent to the device immediately after power on to activate 
 |  | 0x02 | 8 ms  |
 |  | 0x01 | 4 ms  |
                 
-| 0x14 | 0xff | ISP Start Addr  |
+| 0x14 | 0xff | ISP Start Address (default)  |
 | --------- | --------- | ---------  |
 |  | 0xff | No ISP Code  |
 |  | 0x01 | 1f80  |
@@ -92,9 +92,8 @@ Following sequence is sent to the device immediately after power on to activate 
 |  | 0x07 | 1c80  |
 |  | 0x08 | 1c00  |
 
-| 0x15 | 0xff | ISP Entry Mech.  |
+| 0x15 | 0xff | ISP Entry Mech. (default)  |
 | --------- | --------- | ---------  |
-|  | 0xff | default  |
 |  | 1xxx xxxx | Addr.($0000)=FFH Power On Disable = 1 / Enable = 0  |
 |  | x1xx xxxx | Addr.($0000)=FFH Pad Reset Disable = 1 / Enable = 0  |
 |  | xxxx 1xxx | P1.6=0  Power On Disable = 1 / Enable = 0  |
@@ -103,14 +102,14 @@ Following sequence is sent to the device immediately after power on to activate 
 |  | xxxx xxx1 | P1.1 inputs 2 clocks    Pad Reset Disable = 1 / Enable = 0  |
 |  | xx1x xxxx | Force Entry     Disable = 1 / All resets = 0  |
 
-| 0x16 | 0xff | Low Voltage Reset  |
+| 0x16 | 0xff | Low Voltage Reset (default)  |
 | --------- | --------- | ---------  |
 |  | 0xfc | 3.0V  |
 |  | 0xfd | 2.4V  |
 |  | 0xfe | 2.2V  |
 |  | 0xff | 2.0V  |
 
-| 0x17 | 0xff | Op/Comparator  |
+| 0x17 | 0xff | Op/Comparator (default)  |
 | --------- | --------- | ---------  |
 |  | 1111 xxxx | Type 0: GPIO  |
 |  | 1010 xxxx | Type 0: Comparator Input 0: Ext pin  |
@@ -133,4 +132,7 @@ Following sequence is sent to the device immediately after power on to activate 
 | 0x2e | 0x85 | Flash Checksum 1  |
 | 0x2f | 0xdb | Flash Checksum 0 (LSB)  |
 
-Checksum is calculated as a SUM of all FLASH bytes. Same is for EEPROM.
+Checksum is calculated as a SUM of all FLASH bytes.
+Do not forget that erased bytes are 0x00 or 0xFF when computing checksum.
+
+Is EEPROM the SUM as well, does not appear to be?
