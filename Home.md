@@ -37,7 +37,12 @@ Following sequence is sent to the device immediately after power on to activate 
 | config byte(s) | parameter(s) | description  |
 | --------- | --------- | ---------  |
 | address | data |  |
-| 0x00  |  0x0a | read chip type OB38S003 = 0x0a|
+| 0x00  |  0x0A | unknown  |
+| 0x01  |  0x0B | unknown  |
+| 0x02  |  0x19 | unknown  |
+| 0x03  |  0xFF | unknown  |
+| 0x04  |  0x0E | unknown  |
+| 0x05  |  0x1C | unknown  |
 | 0x10 | 0x00 | chip protected |
 |  | 0x55 |  chip unprotected  |
 | 0x11  |  0xff | system clock  |
