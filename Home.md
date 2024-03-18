@@ -1,4 +1,4 @@
-This is incomplete as of 3/4/2024.
+This is a work in progress as of 3/17/2024.
 
 ### In circuit programmer handshake sequence
 Following sequence is sent to the device immediately after power on to activate ICP mode
