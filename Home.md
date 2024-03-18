@@ -45,16 +45,16 @@ Following sequence is sent to the device immediately after power on to activate 
 | 0x05  |  0x1C | unknown  |
 | 0x10 | 0x00 | chip protected |
 |  | 0x55 |  chip unprotected  |
-| 0x11  |  0xff | system clock (default)  |
-|  | 0xf4 |  external crystal (xtal)  |
-|  | 0xf5 | ext xtal / 2  |
-|  | 0xf6 | ext xtal / 4  |
-| | 0xe7 | ext xtal=i/o  |
-| | 0xff | 16 MHz  |
-| | 0xf9 | 8 MHz  |
-| | 0xfa | 4 MHz  |
-| | 0xfb | 2 MHz  |
-| | 0xfc | 1 MHz  |
+| 0x11  |  0xFF | system clock (default)  |
+|  | 0xF4 |  external crystal (xtal)  |
+|  | 0xF5 | ext xtal / 2  |
+|  | 0xF6 | ext xtal / 4  |
+| | 0xE7 | ext xtal=i/o  |
+| | 0xFF | 16 MHz  |
+| | 0xF9 | 8 MHz  |
+| | 0xFA | 4 MHz  |
+| | 0xFB | 2 MHz  |
+| | 0xFC | 1 MHz  |
                 
 | 0x12 | 0xf9 | pin func RESET + i/o (default)  |
 | --------- | --------- | ---------  |
@@ -71,18 +71,18 @@ Following sequence is sent to the device immediately after power on to activate 
 
 | config byte(s) | parameter(s) | description  |
 | --------- | --------- | ---------  |
-| 0x13 | 0xff | reset time (default)  |
+| 0x13 | 0xFF | reset time (default)  |
 |  | 0x06 | 200 ms  |
 |  | 0x05 | 100 ms  |
 |  | 0x04 | 50 ms  |
-|  | 0xff | 25 ms  |
+|  | 0xFF | 25 ms  |
 |  | 0x03 | 16 ms  |
 |  | 0x02 | 8 ms  |
 |  | 0x01 | 4 ms  |
                 
 | 0x14 | 0xff | ISP Start Address (default)  |
 | --------- | --------- | ---------  |
-|  | 0xff | No ISP Code  |
+|  | 0xFF | No ISP Code  |
 |  | 0x01 | 1f80  |
 |  | 0x02 | 1f00  |
 |  | 0x03 | 1e80  |
@@ -104,10 +104,10 @@ Following sequence is sent to the device immediately after power on to activate 
 
 | 0x16 | 0xff | Low Voltage Reset (default)  |
 | --------- | --------- | ---------  |
-|  | 0xfc | 3.0V  |
-|  | 0xfd | 2.4V  |
-|  | 0xfe | 2.2V  |
-|  | 0xff | 2.0V  |
+|  | 0xFC | 3.0V  |
+|  | 0xFD | 2.4V  |
+|  | 0xFE | 2.2V  |
+|  | 0xFF | 2.0V  |
 
 | 0x17 | 0xff | Op/Comparator (default)  |
 | --------- | --------- | ---------  |
@@ -120,17 +120,17 @@ Following sequence is sent to the device immediately after power on to activate 
 
 | unknown | unknown | unknown  |
 | --------- | --------- | ---------  |
-| 0x28 | 0xff | ?  |
-| 0x29 | 0xff | ?  |
-| 0x2a | 0xff | ?  |
-| 0x2b | 0xff | ?  |
+| 0x28 | 0xFF | ?  |
+| 0x29 | 0xFF | ?  |
+| 0x2a | 0xFF | ?  |
+| 0x2b | 0xFF | ?  |
 
 | address | example value | field  |
 | --------- | --------- | ---------  |
-| 0x2c | 00x0 | unknown  |
-| 0x2d | 0x1f | Flash Checksum 2 (MSB)  |
+| 0x2c | 0x00 | unknown  |
+| 0x2d | 0x1F | Flash Checksum 2 (MSB)  |
 | 0x2e | 0x85 | Flash Checksum 1  |
-| 0x2f | 0xdb | Flash Checksum 0 (LSB)  |
+| 0x2f | 0xDB | Flash Checksum 0 (LSB)  |
 
 Checksum is calculated as a SUM of all FLASH bytes.  
 Remember that erased bytes are 0x00 or 0xFF when computing checksum.
