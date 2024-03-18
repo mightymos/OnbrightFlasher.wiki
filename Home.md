@@ -133,6 +133,6 @@ Following sequence is sent to the device immediately after power on to activate 
 | 0x2f | 0xdb | Flash Checksum 0 (LSB)  |
 
 Checksum is calculated as a SUM of all FLASH bytes.  
-Do not forget that erased bytes are 0x00 or 0xFF when computing checksum.
+Remember that erased bytes are 0x00 or 0xFF when computing checksum.
 
 Is EEPROM the SUM as well, does not appear to be?
